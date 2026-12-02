@@ -225,21 +225,3 @@ if (contents) {
   document.addEventListener('pointerdown', event => { if (contents.open && !contents.contains(event.target)) contents.open = false; });
 }
 html.dataset.ready = 'true';
-
-/* ---- Work-in-progress notice: acknowledged once per tab session; the static
-   header label and in-page notice remain when storage or JS is unavailable. ---- */
-const statusPopup = document.querySelector('#status-popup');
-const statusStorageKey = 'crossing-lives:website-wip-acknowledged';
-let statusAcknowledged = false;
-try { statusAcknowledged = sessionStorage.getItem(statusStorageKey) === 'yes'; } catch {}
-if (statusPopup && typeof statusPopup.showModal === 'function' && !statusAcknowledged) {
-  const previousFocus = document.activeElement;
-  statusPopup.addEventListener('close', () => {
-    html.classList.remove('status-popup-open');
-    try { sessionStorage.setItem(statusStorageKey, 'yes'); } catch {}
-    const returnFocus = previousFocus && previousFocus !== document.body && previousFocus.isConnected ? previousFocus : document.querySelector('.masthead .wordmark');
-    returnFocus?.focus({ preventScroll: true });
-  }, { once: true });
-  statusPopup.showModal();
-  html.classList.add('status-popup-open');
-}

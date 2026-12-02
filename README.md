@@ -1,6 +1,6 @@
 # When lives span a border
 
-Working presentation and research website for Jamie Ko’s AsiaGlobal Fellows research.
+Presentation and research website for Jamie Ko’s AsiaGlobal Fellows research.
 Research and presentation: Jamie Ko. Visualization: Bob.
 
 The current edition follows **Script v4 and Jamie’s 7 November feedback**. It draws on
@@ -11,8 +11,7 @@ AGF sessions inform the closing reflections separately.
 
 The study is exploratory and Hong Kong-centred, informing questions for
 Singapore–Johor. Accounts, observations, statistics, programme descriptions,
-forecasts and preliminary ideas retain their different meanings. The website
-and its first-visit notice remain marked **Work in progress**.
+forecasts and preliminary ideas retain their different meanings.
 
 ## Open the website and presentation
 
@@ -68,5 +67,4 @@ and earlier reference assets.
 This public repository contains only audience materials and public sources.
 Raw research, script comments and editable authoring sources remain separate.
 The older private exporter must not overwrite this edition until its source
-and allowlist have been ported. This working draft is not final research approval
-by Jamie.
+and allowlist have been ported.

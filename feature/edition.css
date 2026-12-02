@@ -62,7 +62,6 @@ summary{cursor:pointer}
 .masthead{position:sticky;top:0;z-index:40;height:var(--header);display:flex;align-items:center;gap:22px;padding:0 var(--gutter);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .wordmark{display:inline-flex;flex-direction:column;gap:1px;padding:6px 9px;border:1.5px solid var(--hk);text-decoration:none;line-height:1.1;flex:none}
 .wordmark>span:first-child{font-weight:600;font-size:12.5px;letter-spacing:.08em}
-.site-status{font-size:10.5px;font-weight:600;color:var(--hk-text)}
 .chapter-nav{display:flex;gap:4px;margin-left:auto;font-size:13px}
 .chapter-nav a{text-decoration:none;padding:8px 9px;border-radius:2px;color:var(--ink-soft);white-space:nowrap}
 .chapter-nav a b{font-family:var(--font-display);font-size:14px;margin-right:3px;color:var(--ink)}
@@ -84,17 +83,7 @@ summary{cursor:pointer}
 .motion-control svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
 .reading-progress{position:absolute;left:0;bottom:-1px;height:2px;width:var(--read-progress,0%);background:var(--hk);pointer-events:none}
 
-/* Status popup (requirement: dismissible first-visit notice) ------------ */
-.status-popup{width:min(440px,calc(100% - 40px));max-height:calc(100svh - 40px);margin:auto;padding:36px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);box-shadow:0 18px 70px #173e4030;overflow:auto}
-.status-popup::backdrop{background:#173e4066}
-.status-popup form{margin:0}
-.status-popup-kicker{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-right:20px;margin:0 0 20px;color:var(--muted)}
-.status-popup h2{font-family:var(--font-display),sans-serif;font-size:42px;font-weight:700;line-height:1.05;margin:0 0 16px}
-.status-popup #status-popup-description{font-size:16px;line-height:1.5;margin:0 0 26px}
-.status-popup-close{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;font-size:26px;line-height:1}
-.status-popup-explore{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:600}
-.status-popup-explore:hover{background:#24565a}
-html.status-popup-open,html.has-dialog{overflow:hidden}
+html.has-dialog{overflow:hidden}
 
 /* Type cut from field photographs -------------------------------------- */
 .ptype{position:relative;width:100%}
@@ -738,7 +727,6 @@ h1 em{font-size:1.12em}
 .footer a:focus-visible{outline-color:#f0a784}
 .footer-heading{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px;font-size:14px}
 .footer-mark{font-weight:600;letter-spacing:.08em;font-size:13px}
-.footer-mark span{display:block;color:#f0a784;letter-spacing:0;font-size:11.5px;margin-top:2px}
 .method{border-block:1px solid #f2eee340;padding:16px 0}
 .method summary{font-size:14px;font-weight:600}
 .method-grid{display:grid;grid-template-columns:1fr 1fr .7fr;gap:5%;padding:24px 0 8px}
@@ -789,7 +777,6 @@ h1 em{font-size:1.12em}
   .masthead{gap:12px}
   .wordmark{padding:4px 7px}
   .wordmark>span:first-child{font-size:11px}
-  .site-status{font-size:10px}
   .current-chapter{display:none}
   .contents-panel{right:-96px;grid-template-columns:1fr;max-height:calc(100svh - var(--header) - 16px);overflow:auto}
   .delivery-nav{gap:12px}
@@ -849,11 +836,8 @@ h1 em{font-size:1.12em}
   .pv-frame{max-height:62svh}
   .pv-image{max-height:62svh}
   .pv-side{padding:20px}
-  .status-popup{padding:30px 24px}
 }
 @media (max-width:380px){
-  .status-popup h2{font-size:36px}
-  .status-popup-kicker{font-size:10px}
   .slides-link{font-size:12px}
   .lmark{font-size:12px}
 }
@@ -866,13 +850,12 @@ html[data-motion=off] .reasons:not(.is-seen) .reason{transform:none;opacity:1}
 
 /* Print ------------------------------------------------------------------ */
 @media print{
-  .masthead,.status-popup,.tour-switch,.cue,.skip-link,.reading-progress{display:none!important}
+  .masthead,.tour-switch,.cue,.skip-link,.reading-progress{display:none!important}
   .scrolly{display:block}.scrolly-graphic{position:static;height:auto}
   .step{min-height:0;padding:16px 0;opacity:1!important;break-inside:avoid}
   .lens,.johor,.desk{break-before:page}
   details{display:block}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  html.status-popup-open{overflow:visible}
 }
 
 /* Jamie's 7 November reader simplification. */

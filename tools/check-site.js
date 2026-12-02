@@ -40,16 +40,12 @@ const check = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), d
 
   await page.goto(base, { waitUntil: 'networkidle' });
 
-  // Work-in-progress status (explicit requirement)
-  check('popup shows on first visit', await page.evaluate(() => document.querySelector('#status-popup').open));
-  await page.click('.status-popup-explore');
-  // The native dialog close event, which saves acknowledgement, is queued.
-  await page.waitForFunction(() => sessionStorage.getItem('crossing-lives:website-wip-acknowledged') === 'yes');
-  check('popup closes via its button', !(await page.evaluate(() => document.querySelector('#status-popup').open)));
-  check('acknowledgement lasts for the tab session', await page.evaluate(() => sessionStorage.getItem('crossing-lives:website-wip-acknowledged') === 'yes'));
-  check('header shows "Work in progress"', (await page.textContent('.site-status')) === 'Work in progress');
-  await page.reload({ waitUntil: 'networkidle' });
-  check('popup suppressed after reload in the same tab', !(await page.evaluate(() => document.querySelector('#status-popup').open)));
+  check('first visit opens on the introduction without a dialog',
+    new URL(page.url()).hash === '' &&
+    await page.locator('#hero-title').textContent() === 'Two places, one life, rearranged.' &&
+    await page.locator('dialog[open]').count() === 0);
+  check('masthead identifies the published website',
+    (await page.locator('.masthead .wordmark').getAttribute('aria-label')) === 'Crossing Lives home');
 
   // The miniature
   await page.waitForSelector('.mini-mark[data-place="sz-dining"]');
@@ -226,7 +222,6 @@ const check = (name, ok, detail = '') => results.push({ name, ok: Boolean(ok), d
     const responsive = await browser.newContext({ viewport: { width, height }, ...(engine !== 'firefox' ? { isMobile: touch } : {}), hasTouch: touch, reducedMotion: 'reduce' });
     const p = await responsive.newPage();
     await p.goto(base, { waitUntil: 'networkidle' });
-    await p.click('.status-popup-explore');
     await p.locator('.tr-stop[data-stop="startup"]').click();
     const box = await p.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
     check(`layout ${width}×${height}: services stay inside the page`, box.scroll <= box.client + 1, JSON.stringify(box));
